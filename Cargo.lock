@@ -428,22 +428,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "diskscope"
-version = "0.1.1"
-dependencies = [
- "chrono",
- "eframe",
- "embed-resource",
- "ferrisetw",
- "image",
- "rusqlite",
- "serde",
- "serde_json",
- "tray-icon",
- "windows-sys 0.59.0",
-]
-
-[[package]]
 name = "dispatch"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3421,6 +3405,22 @@ name = "writeable"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+
+[[package]]
+name = "writewatch"
+version = "0.1.2"
+dependencies = [
+ "chrono",
+ "eframe",
+ "embed-resource",
+ "ferrisetw",
+ "image",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tray-icon",
+ "windows-sys 0.59.0",
+]
 
 [[package]]
 name = "x11rb"

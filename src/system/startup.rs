@@ -2,7 +2,7 @@ use super::wide;
 use windows_sys::Win32::System::Registry::*;
 pub fn set(enabled: bool) -> crate::error::Result<()> {
     let key = wide(r"Software\Microsoft\Windows\CurrentVersion\Run");
-    let name = wide("DiskScopeRust");
+    let name = wide("WriteWatchRust");
     let exe = wide(&format!("\"{}\"", std::env::current_exe()?.display()));
     let result = unsafe {
         if enabled {

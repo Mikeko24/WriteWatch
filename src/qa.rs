@@ -5,7 +5,7 @@ use crate::{
     monitor::collector,
 };
 pub fn scene() -> Option<String> {
-    std::env::var("DISKSCOPE_SCREENSHOT").ok()
+    std::env::var("WRITEWATCH_SCREENSHOT").ok()
 }
 pub fn prepare(app: &mut App, file: &str) {
     app.cfg.theme = crate::ui::theme::THEMES
@@ -18,7 +18,7 @@ pub fn prepare(app: &mut App, file: &str) {
         app.page = Page::History;
         if file.contains("toast") {
             app.export_toast = Some((
-                "DiskScope-20261218-130825.csv".into(),
+                "WriteWatch-20261218-130825.csv".into(),
                 std::time::Instant::now(),
             ));
         }
@@ -44,9 +44,9 @@ pub fn verify() -> Result<()> {
     let mut rx = collector::start(std::env::args().any(|arg| arg == "--saved-task"));
     let ready = rx.samples.recv_timeout(Duration::from_secs(40))??;
     assert_eq!(ready.t, 0);
-    let path = std::env::temp_dir().join(format!("DiskScope-test-{}.bin", std::process::id()));
+    let path = std::env::temp_dir().join(format!("WriteWatch-test-{}.bin", std::process::id()));
     const WRITE_FIXTURE: &str = r#"
-        $file=[IO.File]::Open($env:DISKSCOPE_TEST,'CreateNew','Write')
+        $file=[IO.File]::Open($env:WRITEWATCH_TEST,'CreateNew','Write')
         try {
             $file.Write([byte[]]::new(1048576),0,1048576)
             $file.Flush($true)
@@ -57,7 +57,7 @@ pub fn verify() -> Result<()> {
     "#;
     let mut child = Command::new("powershell.exe")
         .creation_flags(0x08000000)
-        .env("DISKSCOPE_TEST", &path)
+        .env("WRITEWATCH_TEST", &path)
         .args(["-NoProfile", "-Command", WRITE_FIXTURE])
         .spawn()?;
     let mut bytes = 0;
@@ -156,7 +156,7 @@ pub fn check_state(app: &mut App, ctx: &eframe::egui::Context) {
         4 if app.report.writers.values().any(|w| {
             w.files
                 .iter()
-                .any(|(p, v)| p.ends_with("DiskScope-lifecycle-test.bin") && v.0 >= 1048576)
+                .any(|(p, v)| p.ends_with("WriteWatch-lifecycle-test.bin") && v.0 >= 1048576)
         }) =>
         {
             let _ = writeln!(log, "PASS persisted bytes {}", app.report.total);

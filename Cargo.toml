@@ -1,15 +1,15 @@
 [package]
-name = "diskscope"
-version = "0.1.1"
+name = "writewatch"
+version = "0.1.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/Mikeko24/DiskScope"
+repository = "https://github.com/Mikeko24/WriteWatch"
 description = "Native Windows logical file-write monitor with ETW and SQLite"
 # The regression suite imports private binary modules via src/main.rs.
 autotests = false
 
 [[bin]]
-name = "DiskScope"
+name = "WriteWatch"
 path = "src/main.rs"
 
 [features]

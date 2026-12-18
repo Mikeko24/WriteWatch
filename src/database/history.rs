@@ -105,7 +105,7 @@ pub fn load(db: &Connection, q: &Query) -> rusqlite::Result<Report> {
 }
 pub fn export(db: &Connection, q: &Query) -> Result<std::path::PathBuf> {
     let path = crate::config::directory().join(format!(
-        "DiskScope-{}.csv",
+        "WriteWatch-{}.csv",
         stamp(crate::utils::time::now(), "%Y%m%d-%H%M%S")
     ));
     let mut out = std::io::BufWriter::new(std::fs::File::create_new(&path)?);

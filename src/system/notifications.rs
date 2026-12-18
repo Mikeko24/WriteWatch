@@ -39,7 +39,7 @@ impl Alerts {
         for (dst, ch) in icon.szInfo.iter_mut().zip(message.encode_utf16()) {
             *dst = ch
         }
-        for (dst, ch) in icon.szInfoTitle.iter_mut().zip("DiskScope".encode_utf16()) {
+        for (dst, ch) in icon.szInfoTitle.iter_mut().zip("WriteWatch".encode_utf16()) {
             *dst = ch
         }
         unsafe {

@@ -132,7 +132,12 @@ impl App {
     }
     fn system_settings(&mut self, ui: &mut Ui, c: Colors) {
         section(ui, c, icons::POWER, "Startup and background", |ui| {
-            switch(ui, c, "Start DiskScope with Windows", &mut self.cfg.startup);
+            switch(
+                ui,
+                c,
+                "Start WriteWatch with Windows",
+                &mut self.cfg.startup,
+            );
             let mut approval = self
                 .approval
                 .as_ref()
@@ -151,7 +156,7 @@ impl App {
             switch(ui, c, "Start minimized to tray", &mut self.cfg.hidden);
             switch(ui, c, "Minimize to tray", &mut self.cfg.minimize);
             switch(ui, c, "Close to tray", &mut self.cfg.close);
-            if crate::ui::press(ui, |ui| ui.button("Exit DiskScope")).clicked() {
+            if crate::ui::press(ui, |ui| ui.button("Exit WriteWatch")).clicked() {
                 self.quit(ui.ctx())
             }
         });

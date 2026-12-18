@@ -1,6 +1,6 @@
 /target/
 /dist/
-/DiskScope.exe
+/WriteWatch.exe
 /*.log
 
 *.db

@@ -57,7 +57,7 @@ impl App {
         theme::fonts(&ctx);
         let data = crate::icon();
         let logo = ctx.load_texture(
-            "DiskScope",
+            "WriteWatch",
             ColorImage::from_rgba_unmultiplied(
                 [data.width as usize, data.height as usize],
                 &data.rgba,
@@ -112,7 +112,7 @@ impl App {
     }
     pub fn send(&mut self, cmd: Command) {
         if self.worker.send.try_send(cmd).is_err() {
-            self.notice = "Storage worker unavailable or busy. Retry or restart DiskScope.".into();
+            self.notice = "Storage worker unavailable or busy. Retry or restart WriteWatch.".into();
             self.requested = None
         }
     }

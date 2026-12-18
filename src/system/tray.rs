@@ -20,7 +20,7 @@ impl Tray {
         let mut actions = Vec::new();
         let toggle = MenuItem::new("Start monitoring", true, None);
         for (label, action) in [
-            ("Open DiskScope", Action::Open),
+            ("Open WriteWatch", Action::Open),
             ("Start monitoring", Action::Toggle),
             ("Open History", Action::History),
             ("Open Settings", Action::Settings),
@@ -43,7 +43,7 @@ impl Tray {
                 data.height,
             )?)
             .with_menu(Box::new(menu))
-            .with_tooltip("DiskScope")
+            .with_tooltip("WriteWatch")
             .build()?;
         let (tx, events) = sync_channel(16);
         let menu_tx = tx.clone();
@@ -81,10 +81,10 @@ pub fn single_instance() -> bool {
         let handle = CreateMutexW(
             std::ptr::null(),
             0,
-            super::wide(r"Local\DiskScopeRust.UI.v1").as_ptr(),
+            super::wide(r"Local\WriteWatchRust.UI.v1").as_ptr(),
         );
         if !handle.is_null() && GetLastError() == ERROR_ALREADY_EXISTS {
-            let window = FindWindowW(std::ptr::null(), super::wide("DiskScope").as_ptr());
+            let window = FindWindowW(std::ptr::null(), super::wide("WriteWatch").as_ptr());
             if !window.is_null() {
                 ShowWindowAsync(window, SW_RESTORE);
                 SetForegroundWindow(window);

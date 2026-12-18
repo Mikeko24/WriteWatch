@@ -96,7 +96,7 @@ fn old_rows_migrate_once_without_inferred_coverage() {
 }
 #[test]
 fn persisted_rows_follow_filters_and_retention() {
-    let path = std::env::temp_dir().join(format!("DiskScope-{}-test.db", std::process::id()));
+    let path = std::env::temp_dir().join(format!("WriteWatch-{}-test.db", std::process::id()));
     let mut db = Connection::open(&path).unwrap();
     schema::migrate(&mut db).unwrap();
     history::save(&mut db, &[sample()]).unwrap();

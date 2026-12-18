@@ -107,7 +107,7 @@ impl Worker {
                     ..Default::default()
                 }));
                 notify(Update::Notice(format!(
-                    "Storage stopped. Check available space and restart DiskScope. {e}"
+                    "Storage stopped. Check available space and restart WriteWatch. {e}"
                 )))
             }
         });

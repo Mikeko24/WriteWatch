@@ -1,8 +1,14 @@
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 pub fn directory() -> PathBuf {
-    PathBuf::from(std::env::var_os("LOCALAPPDATA").expect("Missing LocalAppData"))
-        .join("DiskScopeRust")
+    let local = PathBuf::from(std::env::var_os("LOCALAPPDATA").expect("Missing LocalAppData"));
+    let renamed = local.join("WriteWatchRust");
+    let legacy = local.join("DiskScopeRust");
+    if renamed.exists() || !legacy.exists() {
+        renamed
+    } else {
+        legacy
+    }
 }
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

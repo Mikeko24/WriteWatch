@@ -1,5 +1,5 @@
 # Read the x64 PE import directory without depending on Visual Studio's developer shell.
-param([string] $Executable = "$PSScriptRoot\..\dist\DiskScope\DiskScope.exe")
+param([string] $Executable = "$PSScriptRoot\..\dist\WriteWatch\WriteWatch.exe")
 $ErrorActionPreference = 'Stop'
 $bytes = [IO.File]::ReadAllBytes((Resolve-Path $Executable).Path)
 function Read-UInt32([int] $Offset) {

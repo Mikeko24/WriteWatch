@@ -17,7 +17,7 @@ use windows_sys::Win32::{
     UI::Shell::*,
 };
 fn pipe(pid: u32) -> String {
-    format!(r"\\.\pipe\DiskScopeRust-{pid}")
+    format!(r"\\.\pipe\WriteWatchRust-{pid}")
 }
 pub fn connect(parent: u32, owner: Option<&str>) -> Result<File> {
     let current = std::env::current_exe()?;
@@ -132,7 +132,7 @@ pub fn launch(persistent_approval: bool) -> Result<File> {
             let connected = ConnectNamedPipe(handle, null_mut()) != 0 || match GetLastError() {
                 ERROR_PIPE_CONNECTED => true,
                 ERROR_PIPE_LISTENING => false,
-                ERROR_NO_DATA => return Err("Collector exited before startup completed. Check for an existing DiskScope ETW session or restart Windows to clear a leftover trace.".into()),
+                ERROR_NO_DATA => return Err("Collector exited before startup completed. Check for an existing WriteWatch ETW session or restart Windows to clear a leftover trace.".into()),
                 code => return Err(std::io::Error::from_raw_os_error(code as i32).into()),
             };
             // PIPE_NOWAIT can report success when it starts listening.

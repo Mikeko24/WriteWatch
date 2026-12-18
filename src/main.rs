@@ -13,7 +13,7 @@ mod ui;
 mod utils;
 use eframe::egui::*;
 fn icon() -> IconData {
-    eframe::icon_data::from_png_bytes(include_bytes!("../assets/diskscope.png"))
+    eframe::icon_data::from_png_bytes(include_bytes!("../assets/writewatch.png"))
         .expect("embedded PNG")
 }
 fn main() -> std::process::ExitCode {
@@ -23,13 +23,13 @@ fn main() -> std::process::ExitCode {
         {
             use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MessageBoxW};
             let message = system::wide(&format!(
-                "DiskScope could not start. Check your settings and history directory.\n\n{error}"
+                "WriteWatch could not start. Check your settings and history directory.\n\n{error}"
             ));
             unsafe {
                 MessageBoxW(
                     std::ptr::null_mut(),
                     message.as_ptr(),
-                    system::wide("DiskScope").as_ptr(),
+                    system::wide("WriteWatch").as_ptr(),
                     MB_ICONERROR,
                 );
             }
@@ -80,7 +80,7 @@ fn run() -> error::Result<()> {
             ..Default::default()
         };
         eframe::run_native(
-            "DiskScope QA",
+            "WriteWatch QA",
             options,
             Box::new(move |cc| {
                 let mut app = app::App::new(cc.egui_ctx.clone(), db, Default::default());
@@ -118,7 +118,7 @@ fn run() -> error::Result<()> {
         ..Default::default()
     };
     eframe::run_native(
-        "DiskScope",
+        "WriteWatch",
         opts,
         Box::new(move |cc| Ok(Box::new(app::App::new(cc.egui_ctx.clone(), db, cfg)))),
     )

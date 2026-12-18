@@ -16,7 +16,7 @@ impl App {
                     ui.add_space(3.);
                     ui.image((self.logo.id(), Vec2::splat(36.)));
                     if !rail {
-                        ui.label(RichText::new("DiskScope").size(21.).strong());
+                        ui.label(RichText::new("WriteWatch").size(21.).strong());
                     }
                 });
                 ui.add_space(22.);

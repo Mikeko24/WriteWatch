@@ -11,7 +11,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 pub type Queue = Arc<Mutex<Pending>>;
-const SESSION: &str = "DiskScopeRust.FileWrites.v1";
+const SESSION: &str = "WriteWatchRust.FileWrites.v1";
 pub fn start(queue: Queue, parent: u32) -> Result<KernelTrace, String> {
     let devices = volumes::devices();
     let mut names = HashMap::<usize, String>::new();

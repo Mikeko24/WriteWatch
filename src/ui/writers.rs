@@ -14,7 +14,7 @@ impl App {
         let start = q.selected.unwrap_or(q.start);
         let end = q.selected.map_or(q.end, |s| s + q.width);
         let mut s = format!(
-            "DiskScope {} | {} | {} – {}\nObserved logical writes: {}\n",
+            "WriteWatch {} | {} | {} – {}\nObserved logical writes: {}\n",
             if q.preview { "(sample data)" } else { "" },
             if q.drives.is_empty() {
                 "All drives".into()

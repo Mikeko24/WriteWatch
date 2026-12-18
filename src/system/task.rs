@@ -11,7 +11,7 @@ fn name() -> Result<String> {
         .to_string_lossy()
         .to_lowercase()
         .hash(&mut hash);
-    Ok(format!("DiskScopeCollector-{:016x}", hash.finish()))
+    Ok(format!("WriteWatchCollector-{:016x}", hash.finish()))
 }
 
 pub fn collector_path() -> Result<std::path::PathBuf> {
@@ -22,7 +22,7 @@ pub fn collector_path() -> Result<std::path::PathBuf> {
         .hash(&mut hash);
     Ok(
         std::path::PathBuf::from(std::env::var_os("ProgramFiles").ok_or("Missing ProgramFiles")?)
-            .join("DiskScopeCollector")
+            .join("WriteWatchCollector")
             .join(format!("Collector-{:016x}.exe", hash.finish())),
     )
 }
@@ -73,7 +73,7 @@ $service = New-Object -ComObject Schedule.Service
 $service.Connect()
 $root = $service.GetFolder('\')
 $task = $service.NewTask(0)
-$task.RegistrationInfo.Description = 'DiskScope elevated ETW collector; starts only when DiskScope requests monitoring.'
+$task.RegistrationInfo.Description = 'WriteWatch elevated ETW collector; starts only when WriteWatch requests monitoring.'
 $task.Principal.UserId = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $task.Principal.LogonType = 3
 $task.Principal.RunLevel = 1
@@ -122,7 +122,7 @@ catch {{
 }}
 $action = $task.Definition.Actions.Item(1)
 if ($action.Path -ne {exe} -or
-    $task.Definition.Principal.RunLevel -ne 1) {{ throw 'Collector task does not match DiskScope.' }}
+    $task.Definition.Principal.RunLevel -ne 1) {{ throw 'Collector task does not match WriteWatch.' }}
 $running = $task.Run('{parent}')
 if ($running.EnginePID -le 0) {{ throw 'Collector task did not start a process.' }}
 [Console]::Out.WriteLine($running.EnginePID)
@@ -186,7 +186,7 @@ pub fn request_configure(enabled: bool) -> Result<()> {
         let ok = GetExitCodeProcess(launch.hProcess, &mut code) != 0 && code == 0;
         CloseHandle(launch.hProcess);
         if !ok {
-            return Err("Unable to configure the collector task. Use the same administrator account as DiskScope.".into());
+            return Err("Unable to configure the collector task. Use the same administrator account as WriteWatch.".into());
         }
     }
     Ok(())
