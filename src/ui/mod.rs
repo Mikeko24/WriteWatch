@@ -9,6 +9,7 @@ pub mod reveal;
 mod settings;
 mod sidebar;
 pub mod theme;
+mod toast;
 use crate::app::{App, Page};
 use eframe::egui::*;
 fn vertical_scroll() -> ScrollArea {
@@ -61,6 +62,7 @@ impl App {
                         ui.add_space(16. - lift);
                     });
             });
+        self.show_export(ctx, colors);
         if self.confirm {
             self.confirm_clear(ctx)
         } else {

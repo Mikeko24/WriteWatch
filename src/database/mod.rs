@@ -46,6 +46,7 @@ pub enum Update {
     Report(Query, Report),
     Health(Health),
     Notice(String),
+    Exported(std::path::PathBuf),
 }
 pub struct Worker {
     pub send: SyncSender<Command>,

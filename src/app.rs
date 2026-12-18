@@ -27,6 +27,7 @@ pub struct App {
     pub page: Page,
     pub health: Health,
     pub notice: String,
+    pub export_toast: Option<(std::path::PathBuf, std::time::Instant)>,
     pub preview: bool,
     pub range: usize,
     pub drives: Vec<String>,
@@ -83,6 +84,7 @@ impl App {
             worker,
             tray,
             notice,
+            export_toast: None,
             hide,
             was_minimized: false,
             logo,
@@ -242,6 +244,9 @@ impl App {
                         self.requested = None
                     }
                     self.health = h
+                }
+                Update::Exported(path) => {
+                    self.export_toast = Some((path, std::time::Instant::now()))
                 }
                 Update::Notice(s) => {
                     self.notice = s;

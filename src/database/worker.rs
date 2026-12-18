@@ -170,9 +170,10 @@ fn run_session(
                 notify(Update::Notice("History cleared".into()));
                 refresh = true
             }
-            Ok(Command::Export(q)) => notify(Update::Notice(
-                history::export(&db, &q).unwrap_or_else(|e| e.to_string()),
-            )),
+            Ok(Command::Export(q)) => notify(match history::export(&db, &q) {
+                Ok(path) => Update::Exported(path),
+                Err(e) => Update::Notice(e.to_string()),
+            }),
             Ok(Command::Query(q)) => {
                 let mut report = if q.preview {
                     crate::preview::report(&q)

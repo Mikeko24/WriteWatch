@@ -103,7 +103,7 @@ pub fn load(db: &Connection, q: &Query) -> rusqlite::Result<Report> {
     }
     Ok(result)
 }
-pub fn export(db: &Connection, q: &Query) -> Result<String> {
+pub fn export(db: &Connection, q: &Query) -> Result<std::path::PathBuf> {
     let path = crate::config::directory().join(format!(
         "DiskScope-{}.csv",
         stamp(crate::utils::time::now(), "%Y%m%d-%H%M%S")
@@ -142,5 +142,5 @@ pub fn export(db: &Connection, q: &Query) -> Result<String> {
         }
     }
     out.flush()?;
-    Ok(format!("Saved {}", path.display()))
+    Ok(path)
 }

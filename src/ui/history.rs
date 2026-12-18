@@ -13,6 +13,11 @@ impl App {
                 },
             );
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                let widgets = &mut ui.visuals_mut().widgets;
+                widgets.inactive.weak_bg_fill = c.card;
+                widgets.inactive.bg_stroke = Stroke::new(1_f32, c.muted);
+                widgets.active.bg_stroke = Stroke::new(2_f32, c.accent);
+                ui.spacing_mut().interact_size.y = 34.;
                 if crate::ui::press(ui, |ui| {
                     ui.add_enabled(
                         !self.preview && self.filter().is_some(),
@@ -39,14 +44,20 @@ impl App {
         if let Some(day) = self.day {
             self.day_report(ui, day)
         }
-        if ui
-            .add(
-                TextEdit::singleline(&mut self.search)
-                    .hint_text("Search processes and file paths")
-                    .desired_width(f32::INFINITY),
-            )
-            .changed()
-        {
+        let search = ui
+            .scope(|ui| {
+                let v = ui.visuals_mut();
+                v.extreme_bg_color = c.card;
+                v.widgets.inactive.bg_stroke = Stroke::new(1_f32, c.muted);
+                ui.add(
+                    TextEdit::singleline(&mut self.search)
+                        .margin(Margin::symmetric(12, 8))
+                        .hint_text(RichText::new("Search processes and file paths").color(c.muted))
+                        .desired_width(f32::INFINITY),
+                )
+            })
+            .inner;
+        if search.changed() {
             self.reset()
         }
         if self.filter().is_none() {

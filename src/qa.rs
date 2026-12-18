@@ -16,6 +16,12 @@ pub fn prepare(app: &mut App, file: &str) {
     app.range = 1;
     if file.contains("history") {
         app.page = Page::History;
+        if file.contains("toast") {
+            app.export_toast = Some((
+                "DiskScope-20261218-130825.csv".into(),
+                std::time::Instant::now(),
+            ));
+        }
         if file.contains("calendar") {
             app.open_calendar();
         }
