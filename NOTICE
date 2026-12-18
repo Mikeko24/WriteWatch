@@ -1,0 +1,13 @@
+DiskScope
+Copyright 2026 DiskScope contributors
+https://github.com/Mikeko24/DiskScope
+
+Original DiskScope code is available under either the MIT License
+(LICENSE-MIT) or the Apache License, Version 2.0 (LICENSE), at your option.
+
+The bundled Lucide icon font includes work by the Lucide contributors
+and Feather by Cole Bemis. See assets/lucide-LICENSE.txt.
+
+Third-party components retain their respective licenses. See
+THIRD-PARTY-LICENSES/windows-x64.txt for the dependency inventory and
+collected license notices for the Windows x64 build.

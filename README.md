@@ -99,4 +99,6 @@ Run the formatting, Clippy and test commands above before opening a pull request
 
 ## License
 
-DiskScope is available under the [Apache License 2.0](LICENSE). Third-party dependencies retain their own licenses. See the [Lucide and Feather notices](assets/lucide-LICENSE.txt) for the bundled icon font.
+You may use the original DiskScope code under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE), at your option.
+
+Third-party components retain their own licenses. See [NOTICE](NOTICE), the [Windows dependency inventory and notices](THIRD-PARTY-LICENSES/windows-x64.txt), and the [Lucide and Feather notices](assets/lucide-LICENSE.txt).

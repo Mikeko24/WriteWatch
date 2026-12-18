@@ -2,7 +2,7 @@
 name = "diskscope"
 version = "0.1.0"
 edition = "2024"
-license = "Apache-2.0"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/Mikeko24/DiskScope"
 description = "Native Windows logical file-write monitor with ETW and SQLite"
 # The regression suite imports private binary modules via src/main.rs.
