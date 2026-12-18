@@ -1,0 +1,12 @@
+/target/
+/dist/
+/DiskScope.exe
+/*.log
+
+*.db
+*.db-wal
+*.db-shm
+*.csv
+/settings.json
+.env
+.env.*
