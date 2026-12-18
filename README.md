@@ -44,7 +44,7 @@ Task Manager reported **80.4 MB of memory** and **0% CPU** for the displayed pro
 
 ## Data and privacy
 
-The directory `%LOCALAPPDATA%\WriteWatchRust` holds `settings.json`, `history.db`, SQLite sidecars and exports. Existing installations in the former `%LOCALAPPDATA%\DiskScopeRust` directory continue to be recognized. Paths can reveal private information. Keep real exports and database files out of version control. History is local and unencrypted. The default retention is 30 days. Reducing it purges older rows. Clearing history leaves CSV exports alone. The per-user installer preserves data on uninstall.
+The directory `%LOCALAPPDATA%\WriteWatchRust` holds `settings.json`, `history.db`, SQLite sidecars and exports. Existing installations in the former legacy data directory continue to be recognized. Paths can reveal private information. Keep real exports and database files out of version control. History is local and unencrypted. The default retention is 30 days. Reducing it purges older rows. Clearing history leaves CSV exports alone. The per-user installer preserves data on uninstall.
 
 The first run migrates the original writes table transactionally. Back up the directory with the app closed before upgrading. The old executable cannot read the new activity schema. Exclusions apply to new samples. Process names use commas, folder paths use semicolons.
 
